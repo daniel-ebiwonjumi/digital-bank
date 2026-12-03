@@ -1,6 +1,9 @@
-import '../../../../../core/errors/failure.dart';
-import '../../models/funding_models.dart';
-import 'fund_account_repository.dart';
+import 'package:digital_bank/features/fund_account/domain/enums/funding_method.dart';
+import 'package:digital_bank/features/fund_account/domain/enums/funding_status_type.dart';
+import 'package:digital_bank/features/fund_account/models/funding_session.dart';
+import 'package:digital_bank/features/fund_account/models/funding_status.dart';
+
+
 
 /// A hand-written fake: no network, fully controllable.
 /// Use it while the backend does not exist yet, and in tests.

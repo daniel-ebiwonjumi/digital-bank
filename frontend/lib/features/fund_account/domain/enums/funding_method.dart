@@ -1,10 +1,9 @@
 enum FundingMethod {
-  card('card', 'Card', 'Pay with your debit card'),
-  bankTransfer('bank_transfer', 'Bank transfer', 'Transfer from your bank app');
+  card(apiValue: 'card', label: 'Card', description: 'Pay with your debit card'),
+  bankTransfer(apiValue: 'bank_transfer', label: 'Bank transfer', description: 'Transfer from your bank app');
 
-  const FundingMethod(this.apiValue, this.label, this.description);
+  const FundingMethod({required this.apiValue, required this.label, required this.description});
 
-  /// Sent to the backend as `channel`.
   final String apiValue;
   final String label;
   final String description;

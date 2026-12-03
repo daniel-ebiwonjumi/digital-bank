@@ -1,4 +1,4 @@
-class ApiConfig {
+abstract final class ApiConfig {
   //TODO: I need to edit the above Url later and put the right url
   static const String baseUrl = 'http://localhost:3000';
   //For the Auth feature
@@ -8,5 +8,5 @@ class ApiConfig {
   static const String me = '/auth/me';
   static const String logout = '/auth/logout';
 
-  static const String initializeFunding = 'wallet/fund/initialize/:reference';
+  static const String initializeFunding = 'wallet/fund/initialize';
 }

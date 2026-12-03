@@ -1,6 +1,9 @@
+import 'package:digital_bank/core/api_config.dart';
+import 'package:digital_bank/features/fund_account/domain/enums/funding_method.dart';
+import 'package:digital_bank/features/fund_account/models/funding_session.dart';
+import 'package:digital_bank/features/fund_account/models/funding_status.dart';
 import 'package:dio/dio.dart';
 
-import '../models/funding_models.dart';
 
 /// Raw API calls. No error mapping here; the repository does that.
 class FundAccountService {
@@ -8,13 +11,12 @@ class FundAccountService {
 
   final Dio _dio;
 
-  /// [amountInNaira] is sent as is; the backend converts it to kobo.
-  Future<FundingSession> initialize({
-    required double amountInNaira,
+  Future<FundingSession> initializeFunding({
+    required double amountInNaira, //The backend will converts amouont to Kobo
     required FundingMethod method,
   }) async {
     final response = await _dio.post<Map<String, dynamic>>(
-      '/wallet/fund/initialize',
+      ApiConfig.initializeFunding,
       data: {'amount': amountInNaira, 'channel': method.apiValue},
     );
     return FundingSession.fromJson(_bodyOf(response));
