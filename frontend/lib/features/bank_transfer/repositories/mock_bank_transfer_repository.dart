@@ -1,6 +1,6 @@
-import '../models/bank_transfer_failure.dart';
-import '../models/bank_transfer_models.dart';
-import 'bank_transfer_repository.dart';
+import 'package:digital_bank/features/bank_transfer/models/bank_transfer_failure.dart';
+import 'package:digital_bank/features/bank_transfer/models/bank_transfer_models.dart';
+import 'package:digital_bank/features/bank_transfer/repositories/bank_transfer_repository.dart';
 
 /// A hand-written fake: no network, fully controllable.
 /// Use it while the backend does not exist yet, and in tests.

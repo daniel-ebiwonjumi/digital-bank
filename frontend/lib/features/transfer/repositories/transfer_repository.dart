@@ -1,4 +1,6 @@
-import '../models/transfer_models.dart';
+import 'package:digital_bank/features/transfer/models/transfer_models.dart';
+import 'package:digital_bank/features/transfer/repositories/mock_transfer_repository.dart' show MockTransferRepository;
+import 'package:digital_bank/features/transfer/repositories/transfer_repository_impl.dart' show TransferRepositoryImpl;
 
 /// Implemented by [TransferRepositoryImpl] (real API) and
 /// [MockTransferRepository] (no network). Both throw `TransferFailure`.

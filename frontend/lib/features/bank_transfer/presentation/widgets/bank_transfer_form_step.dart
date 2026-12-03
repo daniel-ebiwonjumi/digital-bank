@@ -1,23 +1,13 @@
+import 'package:digital_bank/core/utils/naira_formatter.dart';
+import 'package:digital_bank/features/bank_transfer/data/models/bank_transfer_models.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/bloc/bank_transfer_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../../../../core/utils/naira_formatter.dart';
-import '../../data/models/bank_transfer_models.dart';
-import '../bloc/bank_transfer_state.dart';
 
 /// Step 1: bank, account number, recipient name, amount and narration.
 class BankTransferFormStep extends StatelessWidget {
   const BankTransferFormStep({
-    super.key,
-    required this.formKey,
-    required this.state,
-    required this.accountNumberController,
-    required this.amountController,
-    required this.narrationController,
-    required this.availableBalanceInNaira,
-    required this.onPickBank,
-    required this.onAccountNumberChanged,
-    required this.onContinue,
+    required this.formKey, required this.state, required this.accountNumberController, required this.amountController, required this.narrationController, required this.availableBalanceInNaira, required this.onPickBank, required this.onAccountNumberChanged, required this.onContinue, super.key,
   });
 
   final GlobalKey<FormState> formKey;

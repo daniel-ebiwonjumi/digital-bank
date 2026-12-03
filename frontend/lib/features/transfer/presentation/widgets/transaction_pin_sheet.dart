@@ -1,7 +1,6 @@
+import 'package:digital_bank/features/transfer/data/models/transfer_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../../data/models/transfer_models.dart';
 
 /// Asks for the transaction PIN. Returns it, or null if dismissed.
 /// The PIN lives only in this sheet's text field and is never stored.

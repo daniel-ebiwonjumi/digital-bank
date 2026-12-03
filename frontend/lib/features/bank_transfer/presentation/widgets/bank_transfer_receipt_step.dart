@@ -1,19 +1,15 @@
+import 'package:digital_bank/core/utils/date_formatter.dart';
+import 'package:digital_bank/core/utils/naira_formatter.dart';
+import 'package:digital_bank/features/bank_transfer/data/models/bank_transfer_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../../../../core/utils/date_formatter.dart';
-import '../../../../core/utils/naira_formatter.dart';
-import '../../data/models/bank_transfer_models.dart';
 
 enum BankTransferReceiptVariant { processing, pending, success, unsuccessful }
 
 /// Step 3: the receipt, in one of four states.
 class BankTransferReceiptStep extends StatelessWidget {
   const BankTransferReceiptStep({
-    super.key,
-    required this.receipt,
-    required this.variant,
-    required this.onDone,
+    required this.receipt, required this.variant, required this.onDone, super.key,
   });
 
   final BankTransferReceipt receipt;
@@ -186,7 +182,6 @@ class _ReceiptRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(label, style: theme.textTheme.bodyMedium),
           const SizedBox(width: 16),
@@ -199,7 +194,7 @@ class _ReceiptRow extends StatelessWidget {
               ),
             ),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
         ],
       ),
     );

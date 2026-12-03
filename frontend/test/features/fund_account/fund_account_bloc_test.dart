@@ -35,7 +35,7 @@ void main() {
   group('FundAccountBloc', () {
     blocTest<FundAccountBloc, FundAccountState>(
       'moves to AwaitingPayment after initializing',
-      build: () => _buildBloc(),
+      build: _buildBloc,
       act: (bloc) => bloc.add(
         const FundingSubmitted(
           amountInNaira: 5000,
@@ -50,7 +50,7 @@ void main() {
 
     blocTest<FundAccountBloc, FundAccountState>(
       'rejects an amount outside the limits without calling the backend',
-      build: () => _buildBloc(),
+      build: _buildBloc,
       act: (bloc) => bloc.add(
         const FundingSubmitted(
           amountInNaira: 50,
@@ -77,7 +77,7 @@ void main() {
 
     blocTest<FundAccountBloc, FundAccountState>(
       'ignores a new submission while verifying',
-      build: () => _buildBloc(),
+      build: _buildBloc,
       seed: () => const FundAccountVerifying('ref_1'),
       act: (bloc) => bloc.add(
         const FundingSubmitted(

@@ -1,12 +1,11 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:digital_bank/core/utils/idempotency_key.dart';
+import 'package:digital_bank/features/data/models/transfer_failure.dart';
+import 'package:digital_bank/features/data/models/transfer_models.dart';
+import 'package:digital_bank/features/data/repositories/transfer_repository.dart';
+import 'package:digital_bank/features/transfer/bloc/transfer_event.dart';
+import 'package:digital_bank/features/transfer/bloc/transfer_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/idempotency_key.dart';
-import '../../data/models/transfer_failure.dart';
-import '../../data/models/transfer_models.dart';
-import '../../data/repositories/transfer_repository.dart';
-import 'transfer_event.dart';
-import 'transfer_state.dart';
 
 class TransferBloc extends Bloc<TransferEvent, TransferState> {
   TransferBloc({

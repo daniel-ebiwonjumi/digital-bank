@@ -1,6 +1,6 @@
-import "package:digital_bank/features/cards/cards_view.dart";
-import "package:digital_bank/features/customer_care/customer_care_view.dart";
-import "package:flutter/material.dart";
+import 'package:digital_bank/features/cards/cards_view.dart';
+import 'package:digital_bank/features/customer_care/customer_care_view.dart';
+import 'package:flutter/material.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -16,7 +16,7 @@ class _DashboardState extends State<Dashboard> {
     return Scaffold(
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentPageIndex,
-        onDestinationSelected: (int index) {
+        onDestinationSelected: (index) {
           setState(() {
             currentPageIndex = index;
           });
@@ -59,10 +59,10 @@ class HomeView extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            Row(
-              children: const [
+            const Row(
+              children: [
                 Icon(Icons.account_circle),
-                Text('Hi, user\'s name'),
+                Text("Hi, user's name"),
                 Spacer(),
                 Icon(Icons.notifications),
                 Icon(Icons.help_center),
@@ -76,8 +76,8 @@ class HomeView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10),
                 color: Colors.blue,
               ),
-              margin: const EdgeInsets.all(8.0),
-              child: Row(
+              margin: const EdgeInsets.all(8),
+              child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Column(
@@ -86,22 +86,22 @@ class HomeView extends StatelessWidget {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.verified_user_outlined,
                             color: Colors.black,
                           ),
                           SizedBox(width: 5),
-                          const Text('Available'),
+                          Text('Available'),
                           SizedBox(width: 5),
-                          const Icon(Icons.visibility, color: Colors.black),
+                          Icon(Icons.visibility, color: Colors.black),
                         ],
                       ),
 
                       //TODO: remove the hard coded balance
                       //TODO: and use the balance from the backend later
-                      const Text('₦3000.50', style: TextStyle(fontSize: 32)),
+                      Text('₦3000.50', style: TextStyle(fontSize: 32)),
                       //TODO: Use the account number from the backend
-                      const Text('Account Number: 8101435550'),
+                      Text('Account Number: 8101435550'),
                     ],
                   ),
                   Icon(Icons.notifications),
@@ -165,9 +165,7 @@ class HomeView extends StatelessWidget {
 
 class QuickAction extends StatelessWidget {
   const QuickAction({
-    super.key,
-    required this.icon,
-    required this.label,
+    required this.icon, required this.label, super.key,
     this.onTap,
   });
 

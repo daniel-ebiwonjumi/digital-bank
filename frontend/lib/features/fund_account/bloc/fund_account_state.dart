@@ -61,7 +61,7 @@ final class FundAccountPending extends FundAccountState {
 final class FundAccountFailure extends FundAccountState {
   const FundAccountFailure(this.message);
 
-  final String message;
+  final String? message;
 
   @override
   List<Object?> get props => [message];

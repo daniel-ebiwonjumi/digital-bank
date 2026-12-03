@@ -46,7 +46,7 @@ class AuthInterceptor extends QueuedInterceptor {
   final Dio _dio;
   final AuthTokenStorage _storage;
 
-  static const _publicPaths = {
+  static const Set<String> _publicPaths = {
     ApiConfig.login,
     ApiConfig.register,
     ApiConfig.refresh,

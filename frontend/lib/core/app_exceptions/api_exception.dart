@@ -1,18 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 
-sealed class ApiException extends DioException {
-  ApiException._(DioException e, this.userMessage)
-    : super(
-        requestOptions: e.requestOptions,
-        response: e.response,
-        type: e.type,
-        error: e.error,
-        stackTrace: e.stackTrace,
-        message: userMessage,
-      );
-
-  final String userMessage; // safe to show to the user
+sealed class ApiException extends DioException { // safe to show to the user
 
   factory ApiException.fromDio(DioException e) {
     return switch (e.type) {
@@ -28,6 +17,17 @@ sealed class ApiException extends DioException {
         e.error is SocketException ? NetworkException(e) : UnknownException(e),
     };
   }
+  ApiException._(DioException e, this.userMessage)
+    : super(
+        requestOptions: e.requestOptions,
+        response: e.response,
+        type: e.type,
+        error: e.error,
+        stackTrace: e.stackTrace,
+        message: userMessage,
+      );
+
+  final String userMessage;
 
   static ApiException _fromResponse(DioException e) {
     final status = e.response?.statusCode ?? 0;

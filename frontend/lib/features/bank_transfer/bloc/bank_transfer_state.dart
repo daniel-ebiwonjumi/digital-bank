@@ -1,6 +1,5 @@
+import 'package:digital_bank/features/data/models/bank_transfer_models.dart';
 import 'package:equatable/equatable.dart';
-
-import '../../data/models/bank_transfer_models.dart';
 
 // Sealed subclasses must live in the same file as the sealed class
 // (no `part of` needed; the bloc simply imports this file).

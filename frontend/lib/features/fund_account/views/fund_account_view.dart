@@ -1,13 +1,9 @@
+import 'package:digital_bank/features/fund_account/bloc/fund_account_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/models/funding_models.dart';
-import '../../data/repositories/fund_account_repository.dart';
-import '../bloc/fund_account_bloc.dart';
-import '../bloc/fund_account_event.dart';
-import '../bloc/fund_account_state.dart';
 
 /// Register this path in your router (nested under /fund-account).
 const fundAccountCheckoutRoute = '/fund-account/checkout';

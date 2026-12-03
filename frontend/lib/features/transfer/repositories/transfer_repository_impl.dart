@@ -1,11 +1,10 @@
 import 'dart:developer' as developer;
 
+import 'package:digital_bank/features/transfer/models/transfer_failure.dart';
+import 'package:digital_bank/features/transfer/models/transfer_models.dart';
+import 'package:digital_bank/features/transfer/repositories/transfer_repository.dart';
+import 'package:digital_bank/features/transfer/services/transfer_service.dart';
 import 'package:dio/dio.dart';
-
-import '../models/transfer_failure.dart';
-import '../models/transfer_models.dart';
-import '../services/transfer_service.dart';
-import 'transfer_repository.dart';
 
 class TransferRepositoryImpl implements TransferRepository {
   const TransferRepositoryImpl(this._service);

@@ -1,4 +1,6 @@
-import '../models/bank_transfer_models.dart';
+import 'package:digital_bank/features/bank_transfer/models/bank_transfer_models.dart';
+import 'package:digital_bank/features/bank_transfer/repositories/bank_transfer_repository_impl.dart' show BankTransferRepositoryImpl;
+import 'package:digital_bank/features/bank_transfer/repositories/mock_bank_transfer_repository.dart' show MockBankTransferRepository;
 
 /// Implemented by [BankTransferRepositoryImpl] (real API) and
 /// [MockBankTransferRepository] (no network). Both throw

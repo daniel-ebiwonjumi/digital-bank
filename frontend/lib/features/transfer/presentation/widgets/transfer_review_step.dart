@@ -1,16 +1,11 @@
+import 'package:digital_bank/core/utils/naira_formatter.dart';
+import 'package:digital_bank/features/transfer/data/models/transfer_models.dart';
 import 'package:flutter/material.dart';
-
-import '../../../../core/utils/naira_formatter.dart';
-import '../../data/models/transfer_models.dart';
 
 /// Step 2: summary of the transfer, any error, and the confirm button.
 class TransferReviewStep extends StatelessWidget {
   const TransferReviewStep({
-    super.key,
-    required this.draft,
-    required this.onConfirm,
-    required this.onEdit,
-    required this.onClose,
+    required this.draft, required this.onConfirm, required this.onEdit, required this.onClose, super.key,
     this.isSubmitting = false,
     this.errorMessage,
     this.isOutcomeUnknown = false,

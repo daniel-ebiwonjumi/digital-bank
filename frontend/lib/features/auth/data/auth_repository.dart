@@ -4,13 +4,13 @@ import 'package:digital_bank/features/auth/models/user.dart';
 import 'package:dio/dio.dart';
 
 class AuthRepository {
-  final AuthService authService;
-  final AuthTokenStorage authTokenStorage;
 
   const AuthRepository({
     required this.authService,
     required this.authTokenStorage,
   });
+  final AuthService authService;
+  final AuthTokenStorage authTokenStorage;
 
   Future<User> login({
     required String mobileNumberOrEmail,
@@ -95,8 +95,9 @@ class AuthRepository {
       final data = e.response?.data;
       if (data is Map<String, dynamic>) {
         if (data['message'] is String) return data['message'] as String;
-        if (data['message'] is List)
+        if (data['message'] is List) {
           return (data['message'] as List).join(', ');
+        }
       }
       switch (e.response?.statusCode) {
         case 400:

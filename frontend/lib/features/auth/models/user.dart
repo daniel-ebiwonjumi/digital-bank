@@ -1,8 +1,4 @@
 class User {
-  final String id;
-  final String email;
-  final String mobileNumber;
-  final String? name;
   User({required this.id, required this.email, required this.mobileNumber, this.name});
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -14,4 +10,8 @@ class User {
     );
 
   }
+  final String id;
+  final String email;
+  final String mobileNumber;
+  final String? name;
 }

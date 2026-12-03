@@ -1,4 +1,4 @@
-import '../../../../core/errors/failure.dart';
+import 'package:digital_bank/core/errors/failure.dart';
 
 enum BankTransferErrorCode {
   // The outcome is UNKNOWN: the transfer may or may not have gone through.

@@ -1,19 +1,18 @@
+import 'package:digital_bank/features/bank_transfer/data/models/bank_transfer_failure.dart';
+import 'package:digital_bank/features/bank_transfer/data/models/bank_transfer_models.dart';
+import 'package:digital_bank/features/bank_transfer/data/repositories/bank_transfer_repository.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/bloc/bank_transfer_bloc.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/bloc/bank_transfer_event.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/bloc/bank_transfer_state.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/widgets/bank_picker_sheet.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/widgets/bank_transfer_form_step.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/widgets/bank_transfer_receipt_step.dart';
+import 'package:digital_bank/features/bank_transfer/presentation/widgets/bank_transfer_review_step.dart';
+// The PIN sheet is shared with the same-bank transfer feature.
+import 'package:digital_bank/features/transfer/presentation/widgets/transaction_pin_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-// The PIN sheet is shared with the same-bank transfer feature.
-import '../../../transfer/presentation/widgets/transaction_pin_sheet.dart';
-import '../../data/models/bank_transfer_failure.dart';
-import '../../data/models/bank_transfer_models.dart';
-import '../../data/repositories/bank_transfer_repository.dart';
-import '../bloc/bank_transfer_bloc.dart';
-import '../bloc/bank_transfer_event.dart';
-import '../bloc/bank_transfer_state.dart';
-import '../widgets/bank_picker_sheet.dart';
-import '../widgets/bank_transfer_form_step.dart';
-import '../widgets/bank_transfer_receipt_step.dart';
-import '../widgets/bank_transfer_review_step.dart';
 
 /// One route that hosts the whole flow (form, review, receipt).
 ///
@@ -189,7 +188,7 @@ class _BankTransferViewState extends State<_BankTransferView> {
           context.read<BankTransferBloc>().add(const BanksRequested());
         },
       ),
-      BankTransferEditing editing => BankTransferFormStep(
+      final BankTransferEditing editing => BankTransferFormStep(
         formKey: _formKey,
         state: editing,
         accountNumberController: _accountNumberController,

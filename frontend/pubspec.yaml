@@ -48,6 +48,7 @@ dependencies:
   bloc_concurrency: ^0.3.0
 
 
+  webview_flutter: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -65,6 +66,9 @@ dev_dependencies:
 # following page: https://dart.dev/tools/pub/pubspec
 
 # The following section is specific to Flutter packages.
+  bloc_test: any
+  your_app: any
+  mocktail: any
 flutter:
 
   # The following line ensures that the Material Icons font is

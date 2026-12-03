@@ -1,15 +1,12 @@
+import 'package:digital_bank/core/utils/naira_formatter.dart';
+import 'package:digital_bank/features/transfer/data/models/transfer_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-
-import '../../../../core/utils/naira_formatter.dart';
-import '../../data/models/transfer_models.dart';
 
 /// Step 3: the receipt.
 class TransferSuccessStep extends StatelessWidget {
   const TransferSuccessStep({
-    super.key,
-    required this.receipt,
-    required this.onDone,
+    required this.receipt, required this.onDone, super.key,
   });
 
   final TransferReceipt receipt;
@@ -103,7 +100,6 @@ class _ReceiptRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(label, style: theme.textTheme.bodyMedium),
           const SizedBox(width: 16),
@@ -116,7 +112,7 @@ class _ReceiptRow extends StatelessWidget {
               ),
             ),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
         ],
       ),
     );

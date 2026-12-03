@@ -1,17 +1,19 @@
+import 'package:digital_bank/core/app_exceptions/api_exception.dart';
 import 'package:digital_bank/features/fund_account/bloc/fund_account_event.dart';
 import 'package:digital_bank/features/fund_account/bloc/fund_account_state.dart';
 import 'package:digital_bank/features/fund_account/data/repositories/fund_account_repository.dart';
+import 'package:digital_bank/features/fund_account/domain/enums/funding_status_type.dart';
 import 'package:digital_bank/features/fund_account/domain/funding_limits.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 
 class FundAccountBloc extends Bloc<FundAccountEvent, FundAccountState> {
   FundAccountBloc({
     required FundAccountRepository repository,
     this.maxVerifyAttempts = 5,
     this.verifyRetryDelay = const Duration(seconds: 3),
-  })  : _repository = repository,
-        super(const FundAccountInitial()) {
+    this.error
+  }) : _repository = repository,
+       super(const FundAccountInitial()) {
     on<FundingSubmitted>(_onFundingSubmitted);
     on<PaymentWindowClosed>(_onPaymentWindowClosed);
   }
@@ -21,6 +23,7 @@ class FundAccountBloc extends Bloc<FundAccountEvent, FundAccountState> {
   /// How many times to ask the backend before giving up with "pending".
   final int maxVerifyAttempts;
   final Duration verifyRetryDelay;
+  final ApiException? error;
 
   Future<void> _onFundingSubmitted(
     FundingSubmitted event,
@@ -46,8 +49,8 @@ class FundAccountBloc extends Bloc<FundAccountEvent, FundAccountState> {
         method: event.method,
       );
       emit(FundAccountAwaitingPayment(session));
-    } on Failure catch (failure) {
-      emit(FundAccountFailure(failure.message));
+    } on ApiException {
+      emit(FundAccountFailure(error?.userMessage));
     }
   }
 
@@ -74,7 +77,7 @@ class FundAccountBloc extends Bloc<FundAccountEvent, FundAccountState> {
           case FundingStatusType.pending:
             break; // keep checking
         }
-      } on Failure {
+      } on ApiException {
         // A network blip must not look like a failed payment: the money may
         // have gone through. Keep trying, and end as pending if it persists.
       }

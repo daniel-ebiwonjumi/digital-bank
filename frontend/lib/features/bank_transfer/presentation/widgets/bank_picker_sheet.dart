@@ -1,6 +1,5 @@
+import 'package:digital_bank/features/data/models/bank_transfer_models.dart';
 import 'package:flutter/material.dart';
-
-import '../../../data/models/bank_transfer_models.dart';
 
 /// Lets the user search and pick a bank. Returns it, or null if dismissed.
 Future<Bank?> showBankPickerSheet(

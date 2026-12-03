@@ -1,7 +1,6 @@
+import 'package:digital_bank/features/data/models/transfer_failure.dart';
+import 'package:digital_bank/features/data/models/transfer_models.dart';
 import 'package:equatable/equatable.dart';
-
-import '../../data/models/transfer_failure.dart';
-import '../../data/models/transfer_models.dart';
 
 sealed class TransferState extends Equatable {
   const TransferState();

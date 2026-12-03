@@ -1,6 +1,5 @@
+import 'package:digital_bank/features/bank_transfer/models/bank_transfer_models.dart';
 import 'package:dio/dio.dart';
-
-import '../models/bank_transfer_models.dart';
 
 /// Raw API calls. No error mapping here; the repository does that.
 ///

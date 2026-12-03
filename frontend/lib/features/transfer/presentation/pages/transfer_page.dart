@@ -1,15 +1,14 @@
+import 'package:digital_bank/features/transfer/data/repositories/transfer_repository.dart';
+import 'package:digital_bank/features/transfer/presentation/bloc/transfer_bloc.dart';
+import 'package:digital_bank/features/transfer/presentation/bloc/transfer_event.dart';
+import 'package:digital_bank/features/transfer/presentation/bloc/transfer_state.dart';
+import 'package:digital_bank/features/transfer/presentation/widgets/transaction_pin_sheet.dart';
+import 'package:digital_bank/features/transfer/presentation/widgets/transfer_form_step.dart';
+import 'package:digital_bank/features/transfer/presentation/widgets/transfer_review_step.dart';
+import 'package:digital_bank/features/transfer/presentation/widgets/transfer_success_step.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../data/repositories/transfer_repository.dart';
-import '../bloc/transfer_bloc.dart';
-import '../bloc/transfer_event.dart';
-import '../bloc/transfer_state.dart';
-import '../widgets/transaction_pin_sheet.dart';
-import '../widgets/transfer_form_step.dart';
-import '../widgets/transfer_review_step.dart';
-import '../widgets/transfer_success_step.dart';
 
 /// One route that hosts the whole flow (form, review, receipt).
 ///

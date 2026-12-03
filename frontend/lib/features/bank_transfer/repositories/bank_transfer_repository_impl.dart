@@ -1,11 +1,10 @@
 import 'dart:developer' as developer;
 
+import 'package:digital_bank/features/bank_transfer/models/bank_transfer_failure.dart';
+import 'package:digital_bank/features/bank_transfer/models/bank_transfer_models.dart';
+import 'package:digital_bank/features/bank_transfer/repositories/bank_transfer_repository.dart';
+import 'package:digital_bank/features/bank_transfer/services/bank_transfer_service.dart';
 import 'package:dio/dio.dart';
-
-import '../models/bank_transfer_failure.dart';
-import '../models/bank_transfer_models.dart';
-import '../services/bank_transfer_service.dart';
-import 'bank_transfer_repository.dart';
 
 class BankTransferRepositoryImpl implements BankTransferRepository {
   BankTransferRepositoryImpl(

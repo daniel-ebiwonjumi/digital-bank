@@ -4,7 +4,7 @@ import 'package:digital_bank/features/auth/data/auth_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-  AuthBloc(this.authRepository) : super(const UnknownAuth()) {
+  AuthBloc({required this.authRepository}) : super(const UnknownAuth()) {
     on<AuthCheckRequested>(_onCheckAuthentication);
     on<AuthLoginRequested>(_onLogin);
     on<AuthRegisterRequested>(_onRegister);
@@ -53,7 +53,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
       emit(Authenticated(user: user));
     } catch (_) {
-      emit(Unauthenticated());
+      emit(const Unauthenticated());
     }
   }
 

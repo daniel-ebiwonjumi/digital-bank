@@ -1,7 +1,4 @@
 class User {
-      final String id;
-        final String firstName;
-          final String lastName;
 
             const User({
                 required this.id,
@@ -16,4 +13,7 @@ class User {
                                                   lastName: json['lastName'] as String,
                                                       );
                                                         }
+      final String id;
+        final String firstName;
+          final String lastName;
                                                         }

@@ -1,14 +1,13 @@
 import 'package:bloc_concurrency/bloc_concurrency.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../../core/utils/idempotency_key.dart';
+import 'package:digital_bank/core/utils/idempotency_key.dart';
+import 'package:digital_bank/features/bank_transfer/bloc/bank_transfer_event.dart';
+import 'package:digital_bank/features/bank_transfer/bloc/bank_transfer_state.dart';
+import 'package:digital_bank/features/data/models/bank_transfer_failure.dart';
+import 'package:digital_bank/features/data/models/bank_transfer_models.dart';
+import 'package:digital_bank/features/data/repositories/bank_transfer_repository.dart';
 // Only the PIN rules are shared with the same-bank transfer feature.
-import '../../../transfer/data/models/transfer_models.dart' show TransferRules;
-import '../../data/models/bank_transfer_failure.dart';
-import '../../data/models/bank_transfer_models.dart';
-import '../../data/repositories/bank_transfer_repository.dart';
-import 'bank_transfer_event.dart';
-import 'bank_transfer_state.dart';
+import 'package:digital_bank/transfer/data/models/transfer_models.dart' show TransferRules;
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BankTransferBloc extends Bloc<BankTransferEvent, BankTransferState> {
   BankTransferBloc({

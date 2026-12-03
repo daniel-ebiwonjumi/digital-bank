@@ -4,7 +4,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 /// Must equal the callback_url your backend sends to Paystack when it
 /// initializes the transaction.
-final paymentCallbackUri = Uri.parse(
+final Uri paymentCallbackUri = Uri.parse(
   'https://yourapp.example.com/payment/callback',
 );
 
@@ -17,7 +17,7 @@ bool _isCallback(Uri uri) {
 /// Shows the hosted checkout. Pops itself when the callback URL is reached or
 /// the user taps close. It never decides success; the bloc verifies afterwards.
 class PaymentWebViewPage extends StatefulWidget {
-  const PaymentWebViewPage({super.key, required this.checkoutUrl});
+  const PaymentWebViewPage({required this.checkoutUrl, super.key});
 
   final String checkoutUrl;
 
