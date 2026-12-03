@@ -1,6 +1,6 @@
-l   import 'package:equatable/equatable.dart';
+import 'package:digital_bank/features/fund_account/models/funding_session.dart';
+import 'package:equatable/equatable.dart';
 
-import '../../data/models/funding_models.dart';
 
 sealed class FundAccountState extends Equatable {
   const FundAccountState();

@@ -1,18 +1,16 @@
+import 'package:digital_bank/features/fund_account/bloc/fund_account_event.dart';
+import 'package:digital_bank/features/fund_account/bloc/fund_account_state.dart';
+import 'package:digital_bank/features/fund_account/data/repositories/fund_account_repository.dart';
+import 'package:digital_bank/features/fund_account/domain/funding_limits.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/errors/failure.dart';
-import '../../data/models/funding_models.dart';
-import '../../data/repositories/fund_account_repository.dart';
-import 'fund_account_event.dart';
-import 'fund_account_state.dart';
 
 class FundAccountBloc extends Bloc<FundAccountEvent, FundAccountState> {
   FundAccountBloc({
     required FundAccountRepository repository,
     this.maxVerifyAttempts = 5,
     this.verifyRetryDelay = const Duration(seconds: 3),
-  })  : assert(maxVerifyAttempts > 0),
-        _repository = repository,
+  })  : _repository = repository,
         super(const FundAccountInitial()) {
     on<FundingSubmitted>(_onFundingSubmitted);
     on<PaymentWindowClosed>(_onPaymentWindowClosed);
