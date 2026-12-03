@@ -1,4 +1,4 @@
-import '../models/funding_models.dart';
+import '../../models/funding_models.dart';
 
 /// Implemented by [FundAccountRepositoryImpl] (real API) and
 /// [MockFundAccountRepository] (no network). Both throw `Failure` on errors.

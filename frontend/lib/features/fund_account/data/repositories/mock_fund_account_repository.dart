@@ -1,5 +1,5 @@
-import '../../../../core/errors/failure.dart';
-import '../models/funding_models.dart';
+import '../../../../../core/errors/failure.dart';
+import '../../models/funding_models.dart';
 import 'fund_account_repository.dart';
 
 /// A hand-written fake: no network, fully controllable.

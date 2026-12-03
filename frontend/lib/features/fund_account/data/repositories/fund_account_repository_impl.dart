@@ -2,9 +2,9 @@ limport 'dart:developer' as developer;
 
 import 'package:dio/dio.dart';
 
-import '../../../../core/errors/failure.dart';
-import '../models/funding_models.dart';
-import '../services/fund_account_service.dart';
+import '../../../../../core/errors/failure.dart';
+import '../../models/funding_models.dart';
+import '../../services/fund_account_service.dart';
 import 'fund_account_repository.dart';
 
 class FundAccountRepositoryImpl implements FundAccountRepository {
