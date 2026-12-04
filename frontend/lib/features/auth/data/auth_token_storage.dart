@@ -4,7 +4,7 @@ class AuthTokenStorage {
   static const String _accessTokenKey = 'access_token';
   static const String _refreshTokenKey = 'refresh_token';
 
-  const _storage = FlutterSecureStorage();
+  final _storage = FlutterSecureStorage();
 
 Future<void> saveTokens({required String accessToken, required String refreshToken}) async {
   await _storage.write(key: _accessTokenKey, value: accessToken);

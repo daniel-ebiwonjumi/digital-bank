@@ -1,10 +1,10 @@
 import 'package:digital_bank/app/app.dart';
 import 'package:digital_bank/core/dio_config.dart';
-import 'package:digital_bank/features/auth/bloc/auth_bloc.dart';
-import 'package:digital_bank/features/auth/bloc/auth_event.dart';
 import 'package:digital_bank/features/auth/data/auth_repository.dart';
 import 'package:digital_bank/features/auth/data/auth_service.dart';
 import 'package:digital_bank/features/auth/data/auth_token_storage.dart';
+import 'package:digital_bank/features/auth/ui/view_model/auth_bloc.dart';
+import 'package:digital_bank/features/auth/ui/view_model/auth_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,54 +14,23 @@ void main() {
   WidgetsFlutterBinding.ensureInitialized();
   //Auth feature
   final authTokenStorage = AuthTokenStorage();
-  final dioConfig = DioConfig();
-  final authService = AuthService(dioConfig);
+  final dioConfig = DioConfig(authTokenStorage);
+  final dio = dioConfig.dio;
+  final authService = AuthService(dio);
   final authRepository = AuthRepository(
     authService: authService,
     authTokenStorage: authTokenStorage,
   );
+  final authBloc = AuthBloc(authRepository: authRepository)
+    ..add(const AuthCheckRequested());
 
   //Home feature
 
   runApp(
-      MultiBlocProvider(
-      providers: [
-        BlocProvider<AuthBloc>(
-          lazy: false,
-          create: (_) =>
-              AuthBloc(authRepository)..add(const AuthCheckRequested()),
-        ),
-      ],
+    BlocProvider.value(
+    value: authBloc,
 
-    
-      child: 
-      const DigitalBank(),
+      child: DigitalBank(authBloc: authBloc),
     ),
-  ); 
-
- /* MaterialApp(
-    debugShowCheckedModeBanner: false,
-     theme: ThemeData(
-        useMaterial3: true,
-        // Sets the default size for standard Icon widgets across the app
-        iconTheme: const IconThemeData(
-          size: 40.0, 
-          color: Colors.blue,
-        ),
-         textTheme: const TextTheme(
-          // Default style for standard Text('Hello') widgets
-          bodyMedium: TextStyle(fontSize: 20.0),
-          // Larger body copy
-          bodyLarge: TextStyle(fontSize: 18.0),
-          // Titles and headings
-          titleLarge: TextStyle(fontSize: 22.0, fontWeight: FontWeight.bold),
-          headlineMedium: TextStyle(fontSize: 28.0),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-      iconTheme:   WidgetStateProperty.all(
-      const IconThemeData(size: 40.0),)),),
-
-  
-      home: const Dashboard()));
-      */
+  );
 }

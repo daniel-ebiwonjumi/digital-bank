@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:digital_bank/features/auth/bloc/auth_bloc.dart';
-import 'package:digital_bank/features/auth/bloc/auth_event.dart';
-import 'package:digital_bank/features/auth/bloc/auth_state.dart';
+import 'package:digital_bank/features/auth/ui/view_model/auth_bloc.dart';
+import 'package:digital_bank/features/auth/ui/view_model/auth_event.dart';
+import 'package:digital_bank/features/auth/ui/view_model/auth_state.dart';
 import 'package:digital_bank/features/auth/data/auth_repository.dart';
-import 'package:digital_bank/features/auth/login_view.dart';
-import 'package:digital_bank/features/auth/register_view.dart';
+import 'package:digital_bank/features/auth/ui/view/login_view.dart';
+import 'package:digital_bank/features/auth/ui/view/register_view.dart';
 import 'package:digital_bank/features/bank_transfer/bloc/bank_transfer_bloc.dart';
 import 'package:digital_bank/features/bank_transfer/presentation/pages/bank_transfer_pages.dart';
 import 'package:digital_bank/features/bank_transfer/repositories/bank_transfer_repository.dart';
@@ -14,7 +14,6 @@ import 'package:digital_bank/features/fund_account/data/repositories/fund_accoun
 import 'package:digital_bank/features/fund_account/views/fund_account_view.dart';
 import 'package:digital_bank/features/fund_account/views/payment_webview.dart';
 import 'package:digital_bank/features/home/home_view.dart';
-import 'package:digital_bank/features/transfer/bloc/transfer_bloc.dart';
 import 'package:digital_bank/features/transfer/bloc/transfer_bloc.dart';
 import 'package:digital_bank/features/transfer/presentation/pages/transfer_page.dart';
 import 'package:digital_bank/features/transfer/repositories/transfer_repository.dart';
@@ -35,9 +34,14 @@ class AppRoutes {
 }
 
 class AppRouter {
-  AppRouter(this.authBloc)
-    : _authRefreshNotifier = AuthRefreshNotifier(authBloc) {
-    router = GoRouter(
+
+factory AppRouter(AuthBloc authBloc) {
+  final notifier = AuthRefreshNotifier(authBloc);
+  return AppRouter._(authBloc, notifier);
+}
+
+  AppRouter._(this.authBloc, this._authRefreshNotifier)
+    :  router = GoRouter(
       initialLocation: '/',
       refreshListenable: _authRefreshNotifier,
       routes: <RouteBase>[
@@ -129,11 +133,11 @@ class AppRouter {
         return null;
       },
     );
-  }
+  
 
   final AuthBloc authBloc;
   final AuthRefreshNotifier _authRefreshNotifier;
-  late final GoRouter router;
+   final GoRouter router;
 
   void dispose() {
     router.dispose();

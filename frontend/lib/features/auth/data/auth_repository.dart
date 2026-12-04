@@ -1,6 +1,6 @@
+import 'package:digital_bank/features/auth/api_models/user.dart';
 import 'package:digital_bank/features/auth/data/auth_service.dart';
 import 'package:digital_bank/features/auth/data/auth_token_storage.dart';
-import 'package:digital_bank/features/auth/models/user.dart';
 import 'package:dio/dio.dart';
 
 class AuthRepository {
