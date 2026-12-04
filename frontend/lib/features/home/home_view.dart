@@ -1,6 +1,8 @@
+import 'package:digital_bank/app/app_router.dart';
 import 'package:digital_bank/features/cards/cards_view.dart';
 import 'package:digital_bank/features/customer_care/customer_care_view.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -127,7 +129,9 @@ class HomeView extends StatelessWidget {
                 QuickAction(
                   icon: Icons.wallet,
                   label: 'Add money',
-                  onTap: () {},
+                  onTap: () => context.go(AppRoutes.fundAccount),
+                   
+                  ,
                 ),
                 QuickAction(
                   icon: Icons.network_cell,

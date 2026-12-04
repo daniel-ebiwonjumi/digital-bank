@@ -1,16 +1,17 @@
-import 'package:digital_bank/features/fund_account/bloc/fund_account_bloc.dart';
+import 'package:digital_bank/features/fund_account/ui/view_model/fund_account_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
 
 /// Register this path in your router (nested under /fund-account).
 const fundAccountCheckoutRoute = '/fund-account/checkout';
 
 /// 1000000 -> 1,000,000
 String _formatNaira(double value) {
-  return value.toStringAsFixed(0).replaceAllMapped(
+  return value
+      .toStringAsFixed(0)
+      .replaceAllMapped(
         RegExp(r'\B(?=(\d{3})+(?!\d))'),
         (_) => ',',
       );
@@ -60,11 +61,11 @@ class _FundAccountViewState extends State<_FundAccountView> {
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
     context.read<FundAccountBloc>().add(
-          FundingSubmitted(
-            amountInNaira: _parseNaira(_amountController.text)!,
-            method: _method,
-          ),
-        );
+      FundingSubmitted(
+        amountInNaira: _parseNaira(_amountController.text)!,
+        method: _method,
+      ),
+    );
   }
 
   Future<void> _handleState(
@@ -91,7 +92,8 @@ class _FundAccountViewState extends State<_FundAccountView> {
         await _showResultDialog(
           context,
           title: 'Payment processing',
-          message: 'We have not received confirmation yet. '
+          message:
+              'We have not received confirmation yet. '
               'Your balance will update once the payment clears.',
         );
         if (context.mounted) context.pop(true);
@@ -100,8 +102,8 @@ class _FundAccountViewState extends State<_FundAccountView> {
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(message)));
       case FundAccountInitial() ||
-            FundAccountInitializing() ||
-            FundAccountVerifying():
+          FundAccountInitializing() ||
+          FundAccountVerifying():
         break;
     }
   }

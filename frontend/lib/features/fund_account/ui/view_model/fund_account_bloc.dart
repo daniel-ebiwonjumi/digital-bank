@@ -1,6 +1,6 @@
 import 'package:digital_bank/core/app_exceptions/api_exception.dart';
-import 'package:digital_bank/features/fund_account/bloc/fund_account_event.dart';
-import 'package:digital_bank/features/fund_account/bloc/fund_account_state.dart';
+import 'package:digital_bank/features/fund_account/ui/view_model/fund_account_event.dart';
+import 'package:digital_bank/features/fund_account/ui/view_model/fund_account_state.dart';
 import 'package:digital_bank/features/fund_account/data/repositories/fund_account_repository.dart';
 import 'package:digital_bank/features/fund_account/domain/enums/funding_status_type.dart';
 import 'package:digital_bank/features/fund_account/domain/funding_limits.dart';

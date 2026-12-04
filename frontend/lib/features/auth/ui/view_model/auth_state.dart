@@ -1,5 +1,5 @@
+import 'package:digital_bank/features/auth/api_model/user.dart';
 import 'package:equatable/equatable.dart';
-import 'package:digital_bank/features/auth/api_models/user.dart';
 
 sealed class AuthState extends Equatable {
   const AuthState();

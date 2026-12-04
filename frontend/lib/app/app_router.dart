@@ -9,7 +9,7 @@ import 'package:digital_bank/features/auth/ui/view/register_view.dart';
 import 'package:digital_bank/features/bank_transfer/bloc/bank_transfer_bloc.dart';
 import 'package:digital_bank/features/bank_transfer/presentation/pages/bank_transfer_pages.dart';
 import 'package:digital_bank/features/bank_transfer/repositories/bank_transfer_repository.dart';
-import 'package:digital_bank/features/fund_account/bloc/fund_account_bloc.dart';
+import 'package:digital_bank/features/fund_account/ui/view_model/fund_account_bloc.dart';
 import 'package:digital_bank/features/fund_account/data/repositories/fund_account_repository.dart';
 import 'package:digital_bank/features/fund_account/views/fund_account_view.dart';
 import 'package:digital_bank/features/fund_account/views/payment_webview.dart';
