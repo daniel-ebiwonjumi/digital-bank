@@ -101,7 +101,7 @@ flowchart TD
 | Layer | Responsibility |
 |-------|----------------|
 | Presentation (View) | Renders application state and collects user input |
-| Presentation logic (ViewModel) | Exposes presentation-ready state and coordinates interactions between views and application services. The BLoC pattern was chosen so the Bloc package will be used |
+| Presentation logic (ViewModel) | Exposes presentation-ready state and coordinates interactions between views and application services. The BLoC pattern was chosen so the Bloc package is being used |
 | State management (BLoC) | Coordinates user events, asynchronous operations and UI state transitions |
 | Data access (Repository and services) | Communicates with Supabase and hides infrastructure details from the presentation layer |
 | Authentication (Supabase Auth) | Handles user identity, registration, login and authentication sessions |
