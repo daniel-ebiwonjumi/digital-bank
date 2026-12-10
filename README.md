@@ -66,9 +66,10 @@ The completion status of Flutter implementations does not automatically imply th
 |-------|------------|
 | Mobile client | Flutter, Dart |
 | State management | BLoC |
-| Mobile architecture | MVVM, modular structure, repository and service layers |
+| Mobile architecture | Model View ViewModel |
 | Navigation | go_router |
 | HTTP client | Dio |
+| Dependency Injection | GetIt, Injectable |
 | Backend platform | Supabase |
 | Authentication | Supabase Auth |
 | Database | Supabase PostgreSQL |
@@ -84,7 +85,7 @@ The diagram below illustrates the current intended architecture.
 
 ```mermaid
 flowchart TD
-    A["Flutter UI (View)"] --> B["ViewModel (MVVM)"]
+    A["Flutter UI (View)"] --> B["ViewModel (BLoC pattern was chosen)"]
     B --> C["BLoC (Event to State)"]
     C --> D["Repository and Service Layer"]
     D --> E["Supabase Client"]
@@ -100,7 +101,7 @@ flowchart TD
 | Layer | Responsibility |
 |-------|----------------|
 | Presentation (View) | Renders application state and collects user input |
-| Presentation logic (ViewModel) | Exposes presentation-ready state and coordinates interactions between views and application services |
+| Presentation logic (ViewModel) | Exposes presentation-ready state and coordinates interactions between views and application services. The BLoC pattern was chosen so the Bloc package will be used |
 | State management (BLoC) | Coordinates user events, asynchronous operations and UI state transitions |
 | Data access (Repository and services) | Communicates with Supabase and hides infrastructure details from the presentation layer |
 | Authentication (Supabase Auth) | Handles user identity, registration, login and authentication sessions |
