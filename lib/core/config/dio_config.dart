@@ -1,5 +1,5 @@
-import 'package:digital_bank/core/api_config.dart';
-import 'package:digital_bank/features/auth/data/auth_token_storage.dart';
+/* import 'package:digital_bank/core/config/api_config.dart';
+import 'package:digital_bank/features/auth/data/auth_service/auth_service_using_dio/auth_token_storage.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -32,14 +32,14 @@ class DioConfig {
     }
   }
 
-  final AuthTokenStorage authTokenStorage;
+ // final AuthTokenStorage authTokenStorage;
   final Dio dio;
 }
 
 class AuthInterceptor extends QueuedInterceptor {
   AuthInterceptor({
     required Dio dio,
-    required AuthTokenStorage tokenStorage,
+  //  required AuthTokenStorage tokenStorage,
   }) : _dio = dio,
        _storage = tokenStorage;
 
@@ -124,13 +124,14 @@ class AuthInterceptor extends QueuedInterceptor {
       );
 
       //TODO: Adjust keys to match your NestJS response.
-      await _storage.saveTokens(
+     /* await _storage.saveTokens(
         accessToken: await _storage.getAccessToken(),
         refreshToken:
-      );
+      );  */
       return true;
     } on DioException {
       return false;
     }
   }
 }
+*/

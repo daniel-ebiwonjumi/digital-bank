@@ -1,4 +1,4 @@
-import 'package:digital_bank/core/api_config.dart';
+import 'package:digital_bank/core/config/api_config.dart';
 import 'package:digital_bank/features/fund_account/domain/enums/funding_method.dart';
 import 'package:digital_bank/features/fund_account/models/funding_session.dart';
 import 'package:digital_bank/features/fund_account/models/funding_status.dart';

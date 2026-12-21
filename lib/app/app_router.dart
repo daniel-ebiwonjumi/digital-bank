@@ -1,9 +1,10 @@
 import 'dart:async';
 
+import 'package:digital_bank/features/auth/data/auth_repository/auth_repository.dart';
 import 'package:digital_bank/features/auth/ui/bloc/auth_bloc.dart';
 import 'package:digital_bank/features/auth/ui/bloc/auth_event.dart';
 import 'package:digital_bank/features/auth/ui/bloc/auth_state.dart';
-import 'package:digital_bank/features/auth/data/auth_repository.dart';
+import 'package:digital_bank/features/auth/data/auth_repository/previous_auth_repository.dart';
 import 'package:digital_bank/features/auth/ui/view/login_view.dart';
 import 'package:digital_bank/features/auth/ui/view/register_view.dart';
 import 'package:digital_bank/features/bank_transfer/bloc/bank_transfer_bloc.dart';
@@ -11,8 +12,8 @@ import 'package:digital_bank/features/bank_transfer/presentation/pages/bank_tran
 import 'package:digital_bank/features/bank_transfer/repositories/bank_transfer_repository.dart';
 import 'package:digital_bank/features/fund_account/ui/bloc/fund_account_bloc.dart';
 import 'package:digital_bank/features/fund_account/data/repositories/fund_account_repository.dart';
-import 'package:digital_bank/features/fund_account/views/fund_account_view.dart';
-import 'package:digital_bank/features/fund_account/views/payment_webview.dart';
+import 'package:digital_bank/features/fund_account/ui/view/fund_account_view.dart';
+import 'package:digital_bank/features/fund_account/ui/view/payment_webview.dart';
 import 'package:digital_bank/features/home/home_view.dart';
 import 'package:digital_bank/features/transfer/bloc/transfer_bloc.dart';
 import 'package:digital_bank/features/transfer/presentation/pages/transfer_page.dart';

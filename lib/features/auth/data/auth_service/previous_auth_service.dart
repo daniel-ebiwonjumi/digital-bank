@@ -1,5 +1,5 @@
-import 'package:digital_bank/core/api_config.dart';
-import 'package:digital_bank/core/dio_config.dart';
+/*import 'package:digital_bank/core/config/api_config.dart';
+import 'package:digital_bank/core/config/dio_config.dart';
 import 'package:dio/dio.dart';
 
 
@@ -39,3 +39,4 @@ class AuthService {
     );
   }
 }
+*/
