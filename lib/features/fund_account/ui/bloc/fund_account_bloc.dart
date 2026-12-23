@@ -5,7 +5,9 @@ import 'package:digital_bank/features/fund_account/data/repositories/fund_accoun
 import 'package:digital_bank/features/fund_account/domain/enums/funding_status_type.dart';
 import 'package:digital_bank/features/fund_account/domain/funding_limits.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class FundAccountBloc extends Bloc<FundAccountEvent, FundAccountState> {
   FundAccountBloc({
     required FundAccountRepository repository,

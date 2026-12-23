@@ -14,14 +14,19 @@ class RegisterView extends StatefulWidget {
 class LoginViewState extends State<RegisterView> {
   final _formKey = GlobalKey<FormState>();
 
-  final mobileNumberController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
   final _passswordController = TextEditingController();
+
   final bool _obscurePassword = true;
 
   @override
   void dispose() {
-    mobileNumberController.dispose();
+    _emailController.dispose();
     _passswordController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
 
     super.dispose();
   }
@@ -32,8 +37,10 @@ class LoginViewState extends State<RegisterView> {
     }
 
     context.read<AuthBloc>().add(
-      AuthRegisterRequested(
-        mobileNumber: mobileNumberController.text.trim(),
+      AuthRegisterSubmitted(
+        email: _emailController.text.trim(),
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
         password: _passswordController.text,
       ),
     );
@@ -60,9 +67,9 @@ class LoginViewState extends State<RegisterView> {
                   const SizedBox(height: 40),
 
                   TextFormField(
-                    controller: mobileNumberController,
+                    controller: _emailController,
                     decoration: const InputDecoration(
-                      labelText: 'Mobile number or Email',
+                      labelText: 'Email',
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) {
@@ -74,7 +81,36 @@ class LoginViewState extends State<RegisterView> {
                   ),
 
                   const SizedBox(height: 16),
+                  TextFormField(
+                    controller: _firstNameController,
+                    decoration: const InputDecoration(
+                      labelText: 'First Name',
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Enter your Firstname';
+                      }
+                      return null;
+                    },
+                  ),
 
+                  const SizedBox(height: 16),
+TextFormField(
+                    controller: _lastNameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Last Name',
+                      border: OutlineInputBorder(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Enter your last name';
+                      }
+                      return null;
+                    },
+                  ),
+
+                  const SizedBox(height: 16),
                   TextFormField(
                     controller: _passswordController,
                     obscureText: _obscurePassword,
@@ -101,22 +137,21 @@ class LoginViewState extends State<RegisterView> {
                   const SizedBox(height: 24),
 
                   BlocBuilder<AuthBloc, AuthState>(
-                    builder: (context, state){
-                      final isLoading = state is AuthLoading; 
+                    builder: (context, state) {
+                      final isLoading = state is AuthLoading;
                       return SizedBox(
-                    height: 50,
-                    child: ElevatedButton(
-                      onPressed: isLoading ? null : _register,
-                      child: isLoading ? const CircularProgressIndicator(
-                        strokeWidth: 2
-                      ) : const Text('register'),
-                    ),
-                  );
-  }),
+                        height: 50,
+                        child: ElevatedButton(
+                          onPressed: isLoading ? null : _register,
+                          child: isLoading
+                              ? const CircularProgressIndicator(strokeWidth: 2)
+                              : const Text('register'),
+                        ),
+                      );
+                    },
+                  ),
 
                   const SizedBox(height: 10),
-
-                 
                 ],
               ),
             ),

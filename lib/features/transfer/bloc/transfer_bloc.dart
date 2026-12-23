@@ -6,7 +6,9 @@ import 'package:digital_bank/features/data/repositories/transfer_repository.dart
 import 'package:digital_bank/features/transfer/bloc/transfer_event.dart';
 import 'package:digital_bank/features/transfer/bloc/transfer_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class TransferBloc extends Bloc<TransferEvent, TransferState> {
   TransferBloc({
     required TransferRepository repository,

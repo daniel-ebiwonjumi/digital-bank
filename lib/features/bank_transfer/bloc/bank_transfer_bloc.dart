@@ -8,7 +8,9 @@ import 'package:digital_bank/features/data/repositories/bank_transfer_repository
 // Only the PIN rules are shared with the same-bank transfer feature.
 import 'package:digital_bank/transfer/data/models/transfer_models.dart' show TransferRules;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 
+@injectable
 class BankTransferBloc extends Bloc<BankTransferEvent, BankTransferState> {
   BankTransferBloc({
     required BankTransferRepository repository,

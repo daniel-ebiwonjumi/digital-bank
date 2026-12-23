@@ -17,7 +17,7 @@ class LoginView extends StatefulWidget {
 class _LoginViewState extends State<LoginView> {
   final _formKey = GlobalKey<FormState>();
 
-  final _mobileNumberOrEmailController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
 
@@ -25,7 +25,7 @@ class _LoginViewState extends State<LoginView> {
 
   @override
   void dispose() {
-    _mobileNumberOrEmailController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -36,8 +36,8 @@ class _LoginViewState extends State<LoginView> {
     }
 
     context.read<AuthBloc>().add(
-      AuthLoginRequested(
-        mobileNumberOrEmail: _mobileNumberOrEmailController.text.trim(),
+      AuthLoginSubmitted(
+        email: _emailController.text.trim(),
         password: _passwordController.text,
       ),
     );
@@ -68,7 +68,7 @@ class _LoginViewState extends State<LoginView> {
                     const SizedBox(height: 40),
 
                     TextFormField(
-                      controller: _mobileNumberOrEmailController,
+                      controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: const InputDecoration(
                         labelText: 'Mobile number or Email',

@@ -1,35 +1,17 @@
-import 'package:digital_bank/features/auth/auth_model/auth_registration_result.dart';
-import 'package:digital_bank/features/auth/auth_model/auth_sessio_event.dart';
-import 'package:digital_bank/features/auth/auth_model/auth_user_model.dart';
-
-
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 abstract interface class AuthRepository {
-  AuthUserModel? get currentUser;
-
-  Stream<AuthSessionEvent> get authStateChanges;
-
-  Future<AuthUserModel> signIn({
-    required String email,
-    required String password,
-  });
-
-  Future<AuthRegistrationResult> signUp({
+  Future<User> signUp({
     required String email,
     required String password,
     required String firstName,
     required String lastName,
-    String? emailRedirectTo,
+  });
+
+  Future<User> signIn({
+    required String email,
+    required String password,
   });
 
   Future<void> signOut();
-
-  Future<void> sendPasswordResetEmail({
-    required String email,
-    required String redirectTo,
-  });
-
-  Future<void> updatePassword({
-    required String newPassword,
-  });
 }
